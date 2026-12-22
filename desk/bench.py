@@ -58,6 +58,17 @@ CANDIDATES = [
     Candidate("короткая постановка", SHORT),
     Candidate("постановка с правилами", DETAILED),
     Candidate("правила + рассуждение", DETAILED, body=THINKING, max_tokens=2048),
+    Candidate(
+        "правила + примеры",
+        DETAILED
+        + """
+
+Обращение: Перевёл деньги по номеру телефона и ошибся одной цифрой. Как их вернуть?
+Ответ: платежи
+
+Обращение: Вернул кроссовки в магазин неделю назад. Когда деньги придут на карту?
+Ответ: возвраты""",
+    ),
 ]
 
 
@@ -149,6 +160,7 @@ def summarize(
         "p50, с": percentile(latencies, 0.5),
         "p95, с": percentile(latencies, 0.95),
         "первый токен p50, с": percentile(ttfts, 0.5),
+        "входных на обращение": per(total.total_tokens - total.output_tokens),
         "токенов на обращение": per(total.total_tokens),
         "взвешенных на обращение": per(total.weighted),
         "цена за 1000, у.е.": 1000 * per(total.cost),
